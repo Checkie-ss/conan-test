@@ -1,0 +1,72 @@
+/* ===== 기본 ===== */
+*{box-sizing:border-box}
+:root{--main:#9b5f62;--ink:#3d3533;--sub:#8a7672;--bg:#f6efe9;--card:#fff;--soft:var(--soft);--line:var(--line)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);position:relative;color:var(--ink);font-family:'Noto Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+img{max-width:100%}
+.center{text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== 페이지 배경 =====
+   img/bg.jpg 를 화면 전체에 깔고 스크롤해도 고정 (휴대폰에서도 동작하도록 고정 레이어 사용)
+   배경을 바꾸려면 img/bg.jpg 를 덮어쓰기(다른 이름·확장자로 바꾸면 아래 url도 같이 수정). 무늬를 반복하고 싶으면
+   background-size:cover 를  background-size:auto; background-repeat:repeat 로 바꾸기 */
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:url(../img/bg.jpg) center top / cover no-repeat,var(--bg)}
+
+/* ===== 머리말 ===== */
+.head{margin:8px 0 20px;padding:14px 18px 12px;border-bottom:3px solid var(--main);background:rgba(255,255,255,.82);border-radius:10px 10px 0 0}
+.kicker{margin:0;font-size:14px;font-weight:500;color:var(--sub)}
+h1{font-size:24px;line-height:1.45;margin:2px 0 0}
+.sub{font-size:14px;color:var(--sub);margin:4px 0 0}
+
+/* ===== 이야기 ===== */
+.story{background:var(--card);border-radius:10px;padding:20px 22px;margin:20px 0}
+.story p{margin:0 0 6px}
+.who{font-weight:700;color:var(--main);margin-right:2px}
+
+/* ===== 정답 입력 ===== */
+.answer{background:var(--card);border:2px solid var(--main);border-radius:10px;padding:20px 22px;margin:24px 0}
+.answer h2{font-size:19px;margin:0 0 12px}
+.answer .row{display:flex;gap:8px}
+.answer input{flex:1;min-width:0;font-size:18px;padding:10px 12px;border:1px solid #bba;border-radius:6px;font-family:inherit}
+.answer input:focus{outline:2px solid var(--main);outline-offset:1px}
+.answer button{flex:none;font-size:17px;font-weight:700;padding:10px 22px;border:0;border-radius:6px;background:var(--main);color:#fff;cursor:pointer;font-family:inherit}
+.note{font-size:13px;color:var(--sub);margin:8px 0 0}
+
+/* ===== 힌트 =====
+   항목(details.hint)을 열면 첫 힌트가 바로 보이고,
+   「힌트 더 보기」「정답 보기」(details.step)를 하나씩 열어 가며 본다 */
+.hints{margin:32px 0}
+.hints h2{font-size:19px;margin:0 0 6px}
+.hints .lead{font-size:14px;color:var(--sub);margin:0 0 12px}
+details.hint{background:var(--card);border-radius:10px;margin:0 0 8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+details.hint>summary{list-style:none;cursor:pointer;padding:14px 44px 14px 18px;font-weight:700;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.hint>summary::after{content:'+';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:400;color:var(--main)}
+details.hint[open]>summary::after{content:'−'}
+details.hint .first{margin:0 14px 10px;padding:12px 14px;border-radius:8px;background:var(--soft);font-size:15px}
+details.hint .first p,details.step .body p{margin:0 0 6px}
+details.step{margin:0 14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+details.step>summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;color:var(--main)}
+details.step>summary::before{content:'▶';display:inline-block;font-size:11px;margin-right:8px;transition:transform .15s}
+details.step[open]>summary::before{transform:rotate(90deg)}
+details.step .body{padding:0 14px 12px;font-size:15px}
+details.step.ans{border-color:#e8b9b4;background:#fdf1ef}
+details.step.ans>summary{color:#c0392b}
+.hint-img{display:block;width:auto;max-width:100%;height:auto;margin:10px auto 4px;border-radius:6px}  /* 작은 그림은 원래 크기, 큰 그림은 폭에 맞춤 */
+
+/* ===== 클리어 ===== */
+.pic{width:100%;height:auto;border-radius:6px;display:block;margin:16px 0;background:#eadbd4}
+.congrats{font-size:20px;font-weight:700;text-align:center;margin:28px 0 12px}
+.share{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.share a,.share button{display:inline-block;padding:10px 22px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.share .x{background:#111}.share .insta{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.back{display:inline-block;margin-top:16px;color:var(--main);font-weight:700}
+
+footer{margin-top:40px;font-size:12px;color:#8f807c;text-align:center}
+
+
+/* ===== 정보 정리 목록 ===== */
+.story .facts{margin:4px 0 10px;padding-left:1.3em}
+.story .facts li{margin:2px 0}
